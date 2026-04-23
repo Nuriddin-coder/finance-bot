@@ -149,18 +149,16 @@ export class BotService implements OnModuleDestroy {
     if (!chatId) {
       return task();
     }
-
-    const sendAction = () =>
-      ctx.telegram.sendChatAction(chatId, action).catch(() => undefined);
-    await sendAction();
-    const timer = setInterval(() => {
-      void sendAction();
-    }, 3500);
+    const loadingMsg = await ctx.reply('⏳').catch(() => null);
 
     try {
       return await task();
     } finally {
-      clearInterval(timer);
+      if (loadingMsg) {
+        await ctx.telegram
+          .deleteMessage(chatId, loadingMsg.message_id)
+          .catch(() => null);
+      }
     }
   }
 

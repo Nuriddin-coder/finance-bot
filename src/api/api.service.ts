@@ -124,7 +124,7 @@ export class ApiService {
 
     this.http = axios.create({
       baseURL,
-      timeout: 30_000,
+      timeout: 60_000,
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
