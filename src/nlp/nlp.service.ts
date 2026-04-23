@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import OpenAI from 'openai';
+import Groq from 'groq-sdk';
 import { IntentType, ParsedIntent } from './nlp.types';
 
 const SYSTEM_PROMPT = `You are a finance assistant for Uzbek-speaking users.
@@ -26,14 +26,14 @@ Rules:
 @Injectable()
 export class NlpService {
   private readonly logger = new Logger(NlpService.name);
-  private readonly client: OpenAI;
+  private readonly client: Groq;
   private readonly model: string;
 
   constructor(private readonly config: ConfigService) {
-    this.client = new OpenAI({
-      apiKey: this.config.getOrThrow<string>('OPENAI_API_KEY'),
+    this.client = new Groq({
+      apiKey: this.config.getOrThrow<string>('GROQ_API_KEY'),
     });
-    this.model = this.config.get<string>('OPENAI_MODEL') ?? 'gpt-4o-mini';
+    this.model = this.config.get<string>('GROQ_MODEL') ?? 'llama-3.3-70b-versatile';
   }
 
   async parse(

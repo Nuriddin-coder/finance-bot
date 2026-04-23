@@ -465,10 +465,10 @@ export class BotService implements OnModuleDestroy {
         (error.response?.data as { message?: string } | undefined)?.message ?? '',
       );
       if (status === 429 || code === 'insufficient_quota' || msg.includes('quota')) {
-        return "🎙️ Voice vaqtincha ishlamayapti: transkripsiya limiti tugagan (OpenAI quota).\n\nIltimos billing/quota ni yangilang yoki hozircha shu gapni matn qilib yuboring.";
+        return "🎙️ Voice vaqtincha ishlamayapti: transkripsiya limiti tugagan (Groq quota).\n\nIltimos billing/quota ni yangilang yoki hozircha shu gapni matn qilib yuboring.";
       }
       if (status === 401) {
-        return "🎙️ Voice uchun API kalit noto'g'ri yoki yaroqsiz. Admin `.env` dagi `OPENAI_API_KEY` ni tekshirsin.";
+        return "🎙️ Voice uchun API kalit noto'g'ri yoki yaroqsiz. Admin `.env` dagi `GROQ_API_KEY` ni tekshirsin.";
       }
       if (status && status >= 500) {
         return '🎙️ Voice xizmati vaqtincha band (server xatosi). Bir ozdan keyin qayta yuboring.';
